@@ -1,191 +1,41 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>30.11 — Форма «Заказ» — Иван Новосёлов</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .order-form {
-            max-width: 500px;
-            margin-bottom: 30px;
-        }
-        .order-form label {
-            display: block;
-            margin-top: 12px;
-            margin-bottom: 4px;
-            font-weight: bold;
-        }
-        .order-form input[type="text"],
-        .order-form input[type="number"],
-        .order-form input[type="date"] {
-            width: 100%;
-            padding: 6px 8px;
-            box-sizing: border-box;
-            font-size: 16px;
-        }
-        .order-form button {
-            margin-top: 16px;
-            margin-right: 10px;
-            padding: 8px 16px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        #orderTable {
-            width: 100%;
-            max-width: 800px;
-            margin-top: 20px;
-        }
-        #orderTable th {
-            background-color: #fff0cc;
-        }
-        #totalCost {
-            font-size: 1.2em;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-        .empty-message {
-            color: #666;
-            font-style: italic;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>30.11 — Форма «Заказ»</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div id="menu"></div>
 <script src="menu.js"></script>
-
 <main>
-    <h1>Форма «Заказ»</h1>
-    <p>Задание от 30.11.2026. Введите данные заказа и добавьте их в таблицу.</p>
-
-    <form class="order-form" id="orderForm" onsubmit="return false;">
-        <label for="buyer">Покупатель:</label>
-        <input type="text" id="buyer" name="buyer" placeholder="ФИО покупателя" required>
-
-        <label for="orderDate">Дата:</label>
-        <input type="date" id="orderDate" name="orderDate" required>
-
-        <label for="product">Товар:</label>
-        <input type="text" id="product" name="product" placeholder="Наименование товара" required>
-
-        <label for="price">Цена (руб.):</label>
-        <input type="number" id="price" name="price" min="0" step="0.01" placeholder="0.00" required>
-
-        <label for="quantity">Количество:</label>
-        <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
-
-        <button type="button" onclick="addOrder()">Добавить в таблицу</button>
-        <button type="button" onclick="clearForm()">Очистить форму</button>
-        <button type="button" onclick="clearTable()">Очистить таблицу</button>
-    </form>
-
-    <h2>Таблица заказов</h2>
-    <table id="orderTable">
-        <thead>
-            <tr>
-                <th>№</th>
-                <th>Покупатель</th>
-                <th>Дата</th>
-                <th>Товар</th>
-                <th>Цена</th>
-                <th>Количество</th>
-                <th>Стоимость</th>
-            </tr>
-        </thead>
-        <tbody id="orderBody">
-            <tr id="emptyRow">
-                <td colspan="7" class="empty-message">Данные ещё не добавлены</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p id="totalCost">Общая стоимость заказа: 0.00 руб.</p>
+<h1>Форма «Заказ»</h1>
+<p>Покупатель: <input id="buyer"></p>
+<p>Дата: <input id="date"></p>
+<p>Товар: <input id="product"></p>
+<p>Цена: <input id="price"></p>
+<p>Количество: <input id="quantity"></p>
+<input type="button" value="Добавить" onclick="add()">
+<h2>Таблица заказов</h2>
+<table border="1" id="t">
+<tr><th>Покупатель</th><th>Дата</th><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Стоимость</th></tr>
+</table>
+<p id="total">Общая стоимость: 0</p>
 </main>
-
 <script>
-    let orderCount = 0;
-    let totalSum = 0;
-
-    // Устанавливаем сегодняшнюю дату по умолчанию
-    document.getElementById("orderDate").valueAsDate = new Date();
-
-    function addOrder() {
-        const buyer = document.getElementById("buyer").value.trim();
-        const orderDate = document.getElementById("orderDate").value;
-        const product = document.getElementById("product").value.trim();
-        const price = parseFloat(document.getElementById("price").value);
-        const quantity = parseInt(document.getElementById("quantity").value, 10);
-
-        if (!buyer || !orderDate || !product || isNaN(price) || isNaN(quantity) || price < 0 || quantity < 1) {
-            alert("Пожалуйста, заполните все поля корректно.");
-            return;
-        }
-
-        const cost = price * quantity;
-        orderCount++;
-        totalSum += cost;
-
-        // Убираем строку-заглушку
-        const emptyRow = document.getElementById("emptyRow");
-        if (emptyRow) {
-            emptyRow.remove();
-        }
-
-        const tbody = document.getElementById("orderBody");
-        const row = document.createElement("tr");
-        row.innerHTML =
-            "<td>" + orderCount + "</td>" +
-            "<td>" + escapeHtml(buyer) + "</td>" +
-            "<td>" + formatDate(orderDate) + "</td>" +
-            "<td>" + escapeHtml(product) + "</td>" +
-            "<td>" + price.toFixed(2) + "</td>" +
-            "<td>" + quantity + "</td>" +
-            "<td>" + cost.toFixed(2) + "</td>";
-        tbody.appendChild(row);
-
-        updateTotal();
-        // Очищаем только товар, цену и количество — покупатель и дата могут остаться
-        document.getElementById("product").value = "";
-        document.getElementById("price").value = "";
-        document.getElementById("quantity").value = "1";
-        document.getElementById("product").focus();
-    }
-
-    function clearForm() {
-        document.getElementById("orderForm").reset();
-        document.getElementById("orderDate").valueAsDate = new Date();
-        document.getElementById("quantity").value = "1";
-    }
-
-    function clearTable() {
-        const tbody = document.getElementById("orderBody");
-        tbody.innerHTML = '<tr id="emptyRow"><td colspan="7" class="empty-message">Данные ещё не добавлены</td></tr>';
-        orderCount = 0;
-        totalSum = 0;
-        updateTotal();
-    }
-
-    function updateTotal() {
-        document.getElementById("totalCost").textContent =
-            "Общая стоимость заказа: " + totalSum.toFixed(2) + " руб.";
-    }
-
-    function formatDate(dateStr) {
-        // YYYY-MM-DD → ДД.ММ.ГГГГ
-        const parts = dateStr.split("-");
-        if (parts.length === 3) {
-            return parts[2] + "." + parts[1] + "." + parts[0];
-        }
-        return dateStr;
-    }
-
-    function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-    }
+var s=0;
+function add(){
+var b=buyer.value,d=date.value,p=product.value,c=price.value*quantity.value;
+s+=+c;
+var r=t.insertRow();
+r.insertCell().innerHTML=b;
+r.insertCell().innerHTML=d;
+r.insertCell().innerHTML=p;
+r.insertCell().innerHTML=price.value;
+r.insertCell().innerHTML=quantity.value;
+r.insertCell().innerHTML=c;
+total.innerHTML="Общая стоимость: "+s;
+}
 </script>
-
 </body>
 </html>
