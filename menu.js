@@ -16,5 +16,6 @@ document.getElementById("menu").innerHTML = `
         <a href="16.11.html">16.11 — Списки и простые числа</a>
         <a href="svetofor-manual.html">Светофор (ручной)</a>
         <a href="svetofor-auto.html">Светофор (авто)</a>
+        <a href="30.11.html">Задание 30.11</a>
     </nav>
 `;
