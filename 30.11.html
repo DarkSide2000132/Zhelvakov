@@ -23,18 +23,23 @@
 <p id="total">Общая стоимость: 0</p>
 </main>
 <script>
-var s=0;
-function add(){
-var b=buyer.value,d=date.value,p=product.value,c=price.value*quantity.value;
-s+=+c;
-var r=t.insertRow();
-r.insertCell().innerHTML=b;
-r.insertCell().innerHTML=d;
-r.insertCell().innerHTML=p;
-r.insertCell().innerHTML=price.value;
-r.insertCell().innerHTML=quantity.value;
-r.insertCell().innerHTML=c;
-total.innerHTML="Общая стоимость: "+s;
+var s = 0;
+function add() {
+  var b = document.getElementById("buyer").value;
+  var d = document.getElementById("date").value;
+  var p = document.getElementById("product").value;
+  var pr = document.getElementById("price").value;
+  var q = document.getElementById("quantity").value;
+  var c = pr * q;
+  s = s + Number(c);
+  var r = document.getElementById("t").insertRow();
+  r.insertCell().innerHTML = b;
+  r.insertCell().innerHTML = d;
+  r.insertCell().innerHTML = p;
+  r.insertCell().innerHTML = pr;
+  r.insertCell().innerHTML = q;
+  r.insertCell().innerHTML = c;
+  document.getElementById("total").innerHTML = "Общая стоимость: " + s;
 }
 </script>
 </body>
