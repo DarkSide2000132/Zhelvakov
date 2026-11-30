@@ -15,7 +15,7 @@
 <p>Товар: <input id="product"></p>
 <p>Цена: <input id="price"></p>
 <p>Количество: <input id="quantity"></p>
-<input type="button" value="Добавить" onclick="add()">
+<input type="button" value="Добавить" onclick="добавить()">
 <h2>Таблица заказов</h2>
 <table border="1" id="t">
 <tr><th>Покупатель</th><th>Дата</th><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Стоимость</th></tr>
@@ -23,23 +23,23 @@
 <p id="total">Общая стоимость: 0</p>
 </main>
 <script>
-var s = 0;
-function add() {
-  var b = document.getElementById("buyer").value;
-  var d = document.getElementById("date").value;
-  var p = document.getElementById("product").value;
-  var pr = document.getElementById("price").value;
-  var q = document.getElementById("quantity").value;
-  var c = pr * q;
-  s = s + Number(c);
-  var r = document.getElementById("t").insertRow();
-  r.insertCell().innerHTML = b;
-  r.insertCell().innerHTML = d;
-  r.insertCell().innerHTML = p;
-  r.insertCell().innerHTML = pr;
-  r.insertCell().innerHTML = q;
-  r.insertCell().innerHTML = c;
-  document.getElementById("total").innerHTML = "Общая стоимость: " + s;
+var общаяСумма = 0;
+function добавить() {
+  var покупатель = document.getElementById("buyer").value;
+  var дата = document.getElementById("date").value;
+  var товар = document.getElementById("product").value;
+  var цена = document.getElementById("price").value;
+  var количество = document.getElementById("quantity").value;
+  var стоимость = цена * количество;
+  общаяСумма = общаяСумма + Number(стоимость);
+  var строка = document.getElementById("t").insertRow();
+  строка.insertCell().innerHTML = покупатель;
+  строка.insertCell().innerHTML = дата;
+  строка.insertCell().innerHTML = товар;
+  строка.insertCell().innerHTML = цена;
+  строка.insertCell().innerHTML = количество;
+  строка.insertCell().innerHTML = стоимость;
+  document.getElementById("total").innerHTML = "Общая стоимость: " + общаяСумма;
 }
 </script>
 </body>
