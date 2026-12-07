@@ -91,17 +91,16 @@ if (otvet1.indexOf("бдсм") != -1) {
     }
 
     // Вопрос 4 
-    var pravilno = 0;
-    if (document.getElementById("net").checked) pravilno = pravilno + 1;
-    if (document.getElementById("zubik").checked) pravilno = pravilno + 1;
-    if (document.getElementById("zabolel").checked) pravilno = pravilno + 1;
-    if (document.getElementById("da").checked) pravilno = pravilno - 1;
-    if (document.getElementById("tocno_da").checked) pravilno = pravilno - 1;
+   var pravilno = 0;
+if (document.getElementById("net").checked) pravilno = pravilno + 1;
+if (document.getElementById("zubik").checked) pravilno = pravilno + 1;
+if (document.getElementById("zabolel").checked) pravilno = pravilno + 1;
+if (document.getElementById("da").checked) pravilno = pravilno - 1;
+if (document.getElementById("tocno_da").checked) pravilno = pravilno - 1;
 
-    if (pravilno == 3) {
-        ball = ball + 1;
-    }
-
+if (pravilno == 3) {
+    ball = ball + 1;
+}
     // Вопрос 5 
     var v5 = document.getElementsByName("vopros5");
     for (var i = 0; i < v5.length; i++) {
