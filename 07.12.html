@@ -17,30 +17,30 @@
     <p>Заполните форму и нажмите кнопку. Будет выставлена оценка.</p>
 
     <form>
-        <p><b>1. Как называется наука о методах сбора, хранения и обработки информации?</b></p>
+        <p><b>1. Как называется предмет у Александра Анатольевича Махнева??</b></p>
         <input type="text" id="otvet1">
 
-        <p><b>2. Какая единица измерения информации самая маленькая?</b></p>
-        <input type="radio" name="vopros2" value="bit"> Бит<br>
-        <input type="radio" name="vopros2" value="byte"> Байт<br>
-        <input type="radio" name="vopros2" value="kb"> Килобайт<br>
+        <p><b>2. Какая любимая машина у Седова??</b></p>
+        <input type="radio" name="vopros2" value="bit"> ЗаЗик<br>
+        <input type="radio" name="vopros2" value="byte"> БМВт<br>
+        <input type="radio" name="vopros2" value="kb"> Фабия<br>
 
-        <p><b>3. Сколько бит в одном байте?</b></p>
-        <input type="radio" name="vopros3" value="4"> 4<br>
-        <input type="radio" name="vopros3" value="8"> 8<br>
-        <input type="radio" name="vopros3" value="16"> 16<br>
+        <p><b>3. Какой любимый вид транспорта у Кощеева??</b></p>
+        <input type="radio" name="vopros3" value="4"> Ножки<br>
+        <input type="radio" name="vopros3" value="8"> Лясопед<br>
+        <input type="radio" name="vopros3" value="16"> Камаз<br>
 
-        <p><b>4. Какие устройства относятся к устройствам ввода? (можно несколько)</b></p>
-        <input type="checkbox" id="klava"> Клавиатура<br>
-        <input type="checkbox" id="monitor"> Монитор<br>
-        <input type="checkbox" id="mysh"> Мышь<br>
-        <input type="checkbox" id="printer"> Принтер<br>
-        <input type="checkbox" id="skaner"> Сканер<br>
+        <p><b>4. Пойду ли я сегодня на любимую физкультуру?? (можно несколько)</b></p>
+        <input type="checkbox" id="da"> Да<br>
+        <input type="checkbox" id="net"r> Нет<br>
+        <input type="checkbox" id="zabolel"> Заболею<br>
+        <input type="checkbox" id="zubik"> Только к зубному<br>
+        <input type="checkbox" id="tocno_da"> Конечно пойду<br>
 
-        <p><b>5. Какое свойство информации означает соответствие реальному объекту?</b></p>
-        <input type="radio" name="vopros5" value="aktual"> Актуальность<br>
-        <input type="radio" name="vopros5" value="dostover"> Достоверность<br>
-        <input type="radio" name="vopros5" value="polnota"> Полнота<br>
+        <p><b>5. Как у вас дела??</b></p>
+        <input type="radio" name="vopros5" value="horocho"> Хорошо<br>
+        <input type="radio" name="vopros5" value="otlihcno"> Отлично<br>
+        <input type="radio" name="vopros5" value="ploho"> Плохо<br>
 
         <br>
         <input type="button" value="Проверить и получить оценку" onclick="proverka()">
@@ -54,7 +54,7 @@
     <h2>Задание 2. Слайд-шоу</h2>
     <p>Картинки меняются автоматически каждые 2 секунды.</p>
 
-    <img id="slayd" src="cars/car1.jpg" width="500" alt="Слайд">
+    <img id="slayd" src="Cartinki/foto1.jpg" width="500" alt="Слайд">
 
     <p>
         <input type="button" value="Назад" onclick="nazad()">
@@ -69,7 +69,7 @@ function proverka() {
 
     // Вопрос 1 (текстовое поле)
     var otvet1 = document.getElementById("otvet1").value.toLowerCase();
-    if (otvet1.indexOf("информатик") != -1) {
+    if (otvet1.indexOf("БДсМ") != -1) {
         ball = ball + 1;
     }
 
@@ -91,11 +91,11 @@ function proverka() {
 
     // Вопрос 4 (флажки) — правильные: клавиатура, мышь, сканер
     var pravilno = 0;
-    if (document.getElementById("klava").checked) pravilno = pravilno + 1;
-    if (document.getElementById("mysh").checked) pravilno = pravilno + 1;
-    if (document.getElementById("skaner").checked) pravilno = pravilno + 1;
-    if (document.getElementById("monitor").checked) pravilno = pravilno - 1;
-    if (document.getElementById("printer").checked) pravilno = pravilno - 1;
+    if (document.getElementById("net").checked) pravilno = pravilno + 1;
+    if (document.getElementById("zubik").checked) pravilno = pravilno + 1;
+    if (document.getElementById("zabolel").checked) pravilno = pravilno + 1;
+    if (document.getElementById("net").checked) pravilno = pravilno - 1;
+    if (document.getElementById("tocno_da").checked) pravilno = pravilno - 1;
 
     if (pravilno == 3) {
         ball = ball + 1;
@@ -104,7 +104,7 @@ function proverka() {
     // Вопрос 5 (переключатель)
     var v5 = document.getElementsByName("vopros5");
     for (var i = 0; i < v5.length; i++) {
-        if (v5[i].checked && v5[i].value == "dostover") {
+        if (v5[i].checked && v5[i].value == "ploho") {
             ball = ball + 1;
         }
     }
