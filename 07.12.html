@@ -140,6 +140,15 @@ function pokazat() {
     document.getElementById("slayd").src = kartinki[nomer];
 }
 
+function vpered() {
+    nomer = nomer + 1;
+    if (nomer >= kartinki.length) {
+        nomer = 0;
+    }
+    pokazat();
+}
+
+
 
 setInterval(vpered, 2000);
 </script>
