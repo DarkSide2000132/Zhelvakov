@@ -67,11 +67,12 @@
 function proverka() {
     var ball = 0;
 
-    // Вопрос 1 (текстовое поле)
-    var otvet1 = document.getElementById("otvet1").value.toLowerCase();
-    if (otvet1.indexOf("БДсМ") != -1) {
-        ball = ball + 1;
-    }
+// Вопрос 1 (текстовое поле)
+var otvet1 = document.getElementById("otvet1").value.toLowerCase();
+if (otvet1.indexOf("бдсм") != -1) {
+    ball = ball + 1;
+}
+	
 
     // Вопрос 2 (переключатель)
     var v2 = document.getElementsByName("vopros2");
