@@ -63,18 +63,18 @@
 </main>
 
 <script>
-// ===== Задание 1: проверка теста =====
+//  проверка теста 
 function proverka() {
     var ball = 0;
 
-// Вопрос 1 (текстовое поле)
+// Вопрос 1 
 var otvet1 = document.getElementById("otvet1").value.toLowerCase();
 if (otvet1.indexOf("бдсм") != -1) {
     ball = ball + 1;
 }
 	
 
-    // Вопрос 2 (переключатель)
+    // Вопрос 2 
     var v2 = document.getElementsByName("vopros2");
     for (var i = 0; i < v2.length; i++) {
         if (v2[i].checked && v2[i].value == "bit") {
@@ -82,7 +82,7 @@ if (otvet1.indexOf("бдсм") != -1) {
         }
     }
 
-    // Вопрос 3 (переключатель)
+    // Вопрос 3 
     var v3 = document.getElementsByName("vopros3");
     for (var i = 0; i < v3.length; i++) {
         if (v3[i].checked && v3[i].value == "8") {
@@ -90,7 +90,7 @@ if (otvet1.indexOf("бдсм") != -1) {
         }
     }
 
-    // Вопрос 4 (флажки) — правильные: клавиатура, мышь, сканер
+    // Вопрос 4 
     var pravilno = 0;
     if (document.getElementById("net").checked) pravilno = pravilno + 1;
     if (document.getElementById("zubik").checked) pravilno = pravilno + 1;
@@ -102,7 +102,7 @@ if (otvet1.indexOf("бдсм") != -1) {
         ball = ball + 1;
     }
 
-    // Вопрос 5 (переключатель)
+    // Вопрос 5 
     var v5 = document.getElementsByName("vopros5");
     for (var i = 0; i < v5.length; i++) {
         if (v5[i].checked && v5[i].value == "ploho") {
@@ -110,7 +110,6 @@ if (otvet1.indexOf("бдсм") != -1) {
         }
     }
 
-    // Выставление оценки
     var tekst = "Набрано баллов: " + ball + " из 5. ";
 
     if (ball == 5) {
@@ -126,7 +125,6 @@ if (otvet1.indexOf("бдсм") != -1) {
     document.getElementById("ocenka").innerHTML = tekst;
 }
 
-// ===== Задание 2: слайд-шоу =====
 var kartinki = [
     "Cartinki/foto1.jpg",
 	"Cartinki/foto2.jpg",
@@ -142,15 +140,7 @@ function pokazat() {
     document.getElementById("slayd").src = kartinki[nomer];
 }
 
-function vpered() {
-    nomer = nomer + 1;
-    if (nomer >= kartinki.length) {
-        nomer = 0;
-    }
-    pokazat();
-}
 
-// Автоматическая смена каждые 2 секунды
 setInterval(vpered, 2000);
 </script>
 
