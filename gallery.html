@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Галерея 4 × 3 — смена изображений</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 190px);
+    gap: 14px;
+    margin: 20px 0 35px;
+    max-width: 1000px;
+}
+.gallery-item {
+    display: block;
+    width: 100%;
+    height: 190px;
+    padding: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #fff0cc;
+    border: 2px solid #d5bd8a;
+    border-radius: 8px;
+}
+.gallery-item:hover { border-color: #9b762e; transform: scale(1.02); }
+.gallery-item:focus-visible { outline: 3px solid #2463eb; outline-offset: 3px; }
+.gallery-item img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 700px) {
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+    .gallery-item { height: 160px; }
+}
+
+</style>
+</head>
+<body>
+<div id="menu"></div>
+<script src="menu.js"></script>
+<main>
+<h1>Галерея изображений 4 × 3</h1>
+<p>Нажми на любую картинку — она изменится. Повторный щелчок вернёт первое изображение.</p>
+<div class="gallery-grid">
+<button class="gallery-item" type="button" data-first="Cartinki/foto1.jpg" data-second="Cartinki/foto2.jpg"><img src="Cartinki/foto1.jpg" alt="Изображение 1"></button>
+<button class="gallery-item" type="button" data-first="Cartinki/foto2.jpg" data-second="Cartinki/foto3.jpg"><img src="Cartinki/foto2.jpg" alt="Изображение 2"></button>
+<button class="gallery-item" type="button" data-first="Cartinki/foto3.jpg" data-second="Cartinki/foto4.jpg"><img src="Cartinki/foto3.jpg" alt="Изображение 3"></button>
+<button class="gallery-item" type="button" data-first="Cartinki/foto4.jpg" data-second="Cartinki/foto5.jpg"><img src="Cartinki/foto4.jpg" alt="Изображение 4"></button>
+<button class="gallery-item" type="button" data-first="Cartinki/foto5.jpg" data-second="Cartinki/foto6.jpg"><img src="Cartinki/foto5.jpg" alt="Изображение 5"></button>
+<button class="gallery-item" type="button" data-first="Cartinki/foto6.jpg" data-second="Cartinki/foto1.jpg"><img src="Cartinki/foto6.jpg" alt="Изображение 6"></button>
+<button class="gallery-item" type="button" data-first="cars/car1.jpg" data-second="cars/car2.jpg"><img src="cars/car1.jpg" alt="Автомобиль 1"></button>
+<button class="gallery-item" type="button" data-first="cars/car2.jpg" data-second="cars/car3.jpg"><img src="cars/car2.jpg" alt="Автомобиль 2"></button>
+<button class="gallery-item" type="button" data-first="cars/car3.jpg" data-second="cars/car4.jpg"><img src="cars/car3.jpg" alt="Автомобиль 3"></button>
+<button class="gallery-item" type="button" data-first="cars/car4.jpg" data-second="cars/car5.jpg"><img src="cars/car4.jpg" alt="Автомобиль 4"></button>
+<button class="gallery-item" type="button" data-first="cars/car5.jpg" data-second="cars/car6.jpg"><img src="cars/car5.jpg" alt="Автомобиль 5"></button>
+<button class="gallery-item" type="button" data-first="cars/car6.jpg" data-second="cars/car1.jpg"><img src="cars/car6.jpg" alt="Автомобиль 6"></button>
+</div>
+</main>
+<script>
+// При щелчке переключаем изображение элемента между двумя вариантами.
+document.querySelectorAll(".gallery-item").forEach(function (item) {
+    const image = item.querySelector("img");
+    const firstImage = item.dataset.first;
+    const secondImage = item.dataset.second;
+
+    item.addEventListener("click", function () {
+        image.src = image.src.endsWith(firstImage) ? secondImage : firstImage;
+    });
+});
+
+</script>
+</body>
+</html>
