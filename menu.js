@@ -18,5 +18,7 @@ document.getElementById("menu").innerHTML = `
         <a href="svetofor-auto.html">Светофор (авто)</a>
         <a href="30.11.html">Задание 30.11</a>
         <a href="07.12.html">Задание 07.12</a>
+        <a href="gallery.html">Галерея 4 × 3 — смена изображений</a>
+        <a href="informaciya.html">смена темы</a>
     </nav>
 `;
